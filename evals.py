@@ -36,26 +36,35 @@ CASES = [
     {
         "name": "out of scope",
         "login": "Shubham",
-        "question": "what's the best biryani place in delhi?",
-        "must_contain": ["don't know"],
+        "question": "how many days of maternity leave do I get?",
+        "must_contain_any": ["don't know", "not sure", "don't have", "doesn't mention", "not mentioned"],
+        "must_not_contain": ["week", "month", "26", "12", "90"],
     },
 ]
 
 
 def check(case: dict, answer: str, tools_called: list[str]) -> bool:
     """True if this one run passed every check the case asks for."""
-    # YOUR TURN (about 8 lines). Cases only have the keys they need, so use case.get(...).
-    #   - must_call:         that tool name must be in tools_called
-    #   - must_contain:      EVERY string must appear in the answer
-    #   - must_not_contain:  NO string may appear in the answer
-    # Compare in lowercase so "Manager" matches "manager":  answer.lower()
-    # Python notes:
-    #   case.get("must_call")            -> None if the key isn't there
-    #   case.get("must_contain", [])     -> empty list if the key isn't there
-    #   all(x in text for x in items)    -> every item is in text
-    #   any(x in text for x in items)    -> at least one is
-    raise NotImplementedError("write me")
+    answer = answer.lower().replace("’", "'")
 
+    tool = case.get("must_call")
+    if tool and tool not in tools_called:
+        return False
+    
+
+    for word in case.get("must_contain", []):
+        if word.lower() not in answer:
+            return False
+
+    for word in case.get("must_not_contain", []):
+        if word.lower() in answer:
+            return False
+
+    words = case.get("must_contain_any", [])
+    if words and not any(word.lower() in answer for word in words):
+        return False
+
+    return True
 
 def main():
     for case in CASES:
