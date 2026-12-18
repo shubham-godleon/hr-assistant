@@ -14,14 +14,7 @@ client = genai.Client(
 )
 
 # (source, applies_to, content)
-chunks = [
-    ("leave-policy", "all", "Employees get 7 casual leaves per year. Unused casual leaves expire on 31 December."),
-    ("notice-policy", "full_time", "The notice period for all full-time employees is 60 days."),
-    ("intern-policy", "intern", "Interns have a notice period of 30 days."),
-    ("wfh-policy", "all", "Employees may work from home up to 2 days a week with manager approval."),
-    ("payroll-policy", "all", "Salaries are credited on the last working day of every month."),
-    ("timing-policy", "all", "Office hours are 10 AM to 7 PM, Monday to Friday."),
-]
+from data import CHUNKS as chunks
 
 response = client.models.embed_content(
     model="gemini-embedding-001",
